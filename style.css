@@ -1,0 +1,389 @@
+:root {
+    --bg-color: #000000;
+    --accent-color: #ffffff;
+    --primary-glow: rgba(255, 255, 255, 0.4);
+    --text-main: #ffffff;
+    --font-family: 'Outfit', sans-serif;
+    --transition-speed: 0.8s;
+    --final-title-color: #ffffff; /* Поменяйте здесь цвет текста финального заголовка */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Оверлей (Черный экран в начале) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 2s ease-in-out, visibility 2s;
+}
+
+.overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Контейнер загрузки (скрыт изначально) */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.loading-container.visible {
+    opacity: 1;
+}
+
+/* Крутящаяся иконка загрузки */
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--accent-color);
+    animation: spin 1s ease-in-out infinite;
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 0.8rem;
+    letter-spacing: 5px;
+    color: var(--accent-color);
+    opacity: 0.6;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+/* Кнопка Start (устаревшее, но оставим стили на случай использования) */
+.start-btn {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 12px 40px;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 300;
+    position: relative;
+    overflow: hidden;
+}
+
+.start-btn:hover {
+    background: var(--accent-color);
+    color: #000;
+    box-shadow: 0 0 30px var(--primary-glow);
+    transform: translateY(-2px);
+}
+
+/* Основной контент (3-й экран) */
+.main-content {
+    height: 100vh;
+    width: 100vw;
+    background: url('background.png') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.main-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.glitch-text {
+    font-size: 5rem;
+    font-weight: 700;
+    letter-spacing: 10px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    letter-spacing: 5px;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.menu-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 15px 60px;
+    width: 300px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+    transform: scale(1.05);
+}
+
+/* Катсцена */
+.cutscene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    z-index: 500; /* Меньше чем overlay, но больше чем main-content */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease-in-out, visibility 1s;
+}
+
+.cutscene.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.frame.visible {
+    opacity: 1;
+    z-index: 2;
+}
+
+.frame-image {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.screen-text {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--accent-color);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    text-align: center;
+    max-width: 80%;
+}
+
+.screen-text p {
+    font-size: 1.5rem;
+    margin: 10px 0;
+    letter-spacing: 2px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #e0e0e0;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.frame.visible .screen-text p {
+    animation: fadeInUp 1s forwards;
+}
+
+.frame.visible .screen-text p:nth-child(1) { animation-delay: 1s; }
+.frame.visible .screen-text p:nth-child(2) { animation-delay: 2.5s; }
+.frame.visible .screen-text p:nth-child(3) { animation-delay: 4s; }
+.frame.visible .screen-text p:nth-child(4) { animation-delay: 5.5s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skip-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.5);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+.skip-btn:hover {
+    color: white;
+    border-color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.impact-text {
+    font-family: 'Impact', 'Arial Narrow', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 6rem;
+    color: white;
+    transform: scaleX(0.7); /* Более узкий шрифт */
+    letter-spacing: 5px;
+    text-align: center;
+    margin: 0;
+}
+
+.title-glow {
+    color: var(--final-title-color);
+    text-shadow: 0 0 30px var(--primary-glow);
+}
+
+.black-bg {
+    background-color: #000000;
+}
+
+/* Убираем плавность для резкого появления некоторых кадров */
+.frame.instant {
+    transition: none !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Симуляция Земли */
+.simulation-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    background: radial-gradient(circle at center, #001a33 0%, #000000 100%);
+}
+
+#canvas-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.simulation-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.controls-hint {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 15px;
+    border-radius: 5px;
+    width: fit-content;
+    pointer-events: auto;
+}
+
+.selector-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.selector-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+}
+
+.selector-heptagon {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 1.5;
+    stroke-dasharray: 200;
+    animation: draw 3s linear infinite;
+}
+
+@keyframes draw {
+    0% { stroke-dashoffset: 400; }
+    100% { stroke-dashoffset: 0; }
+}
+
+.simulation-container {
+    cursor: none;
+}

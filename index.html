@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>War of the Planets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Загрузочный экран / Оверлей -->
+    <div id="overlay" class="overlay">
+        <div id="loading-container" class="loading-container hidden">
+            <div class="loader"></div>
+            <p class="loading-text">SYSTEM INITIALIZING...</p>
+        </div>
+    </div>
+
+    <!-- Катсцена -->
+    <div id="cutscene" class="cutscene hidden">
+        <button id="skip-btn" class="skip-btn">SKIP &#x23ED;</button>
+        
+        <div id="frame-1" class="frame frame-image" style="background-image: url('alien_city.png');">
+        </div>
+        
+        <div id="frame-2" class="frame frame-image" style="background-image: url('alien_base.png');">
+            <div class="screen-text">
+                <p>найден ресурс</p>
+                <p>цель - добыть ресурс</p>
+                <p>планета - обитаема</p>
+                <p>атмосфера - почти индентичная</p>
+            </div>
+        </div>
+        
+        <!-- Новые окна -->
+        <div id="frame-3" class="frame black-bg">
+            <h2 class="impact-text">10 лет спустя</h2>
+        </div>
+        
+        <div id="frame-4" class="frame frame-image" style="background-image: url('earth_texture.png');">
+            <h2 class="impact-text">Земля</h2>
+        </div>
+        
+        <div id="frame-5" class="frame frame-image" style="background-image: url('siberia.png');">
+        </div>
+        
+        <div id="frame-6" class="frame frame-image" style="background-image: url('explosion.png');">
+        </div>
+        
+        <div id="frame-7" class="frame black-bg">
+            <h2 id="final-title" class="impact-text title-glow">WAR OF THE PLANETS</h2>
+        </div>
+    </div>
+
+    <!-- Основной контент (3-й экран) -->
+    <main id="main-content" class="main-content">
+        <div class="content-wrapper">
+            <h1 class="glitch-text" data-text="WAR OF THE PLANETS">WAR OF THE PLANETS</h1>
+            <p class="subtitle">Interstellar Conquest Awaits</p>
+            <nav class="menu">
+                <button id="new-game-btn" class="menu-item">PLAY</button>
+                <button id="continue-btn" class="menu-item">CONTINUE</button>
+                <button id="settings-btn" class="menu-item">SETTINGS</button>
+                <button id="exit-btn" class="menu-item">EXIT</button>
+            </nav>
+        </div>
+    </main>
+
+    <!-- Симуляция Земли -->
+    <div id="simulation-container" class="simulation-container hidden">
+        <div id="canvas-wrapper" tabindex="0"></div>
+        
+        <!-- Селектор в центре -->
+        <div class="selector-container">
+            <svg class="selector-svg" viewBox="0 0 100 100">
+                <!-- Семиугольник -->
+                <polygon class="selector-heptagon" points="50,5 89,24 100,66 73,98 27,98 0,66 11,24" />
+                <!-- Точка в центре -->
+                <circle cx="50" cy="50" r="1" fill="white" />
+            </svg>
+        </div>
+
+        <div class="simulation-overlay">
+            <div class="controls-hint">
+                <p>WASD - ПЕРЕМЕЩЕНИЕ КАМЕРЫ</p>
+                <p>Q / E - ПРИБЛИЗИТЬ / ОТДАЛИТЬ</p>
+                <p>SPACE - УСТАНОВИТЬ МАЯК</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+    <script src="simulation.js"></script>
+</body>
+</html>
